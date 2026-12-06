@@ -10,137 +10,29 @@
 <link href="https://fonts.googleapis.com/css2?family=Overlock:wght@400;700;900&display=swap" rel="stylesheet">
 
 <style>
-* {
-    box-sizing: border-box;
-}
-
-body {
-    margin: 0;
-    padding: 0;
-    font-family: 'Overlock', sans-serif;
-    background: transparent;
-}
-
+* { box-sizing: border-box; }
+body { margin: 0; padding: 0; font-family: 'Overlock', sans-serif; background: transparent; }
 .calendario {
-    container-type: inline-size;
-    width: 100%;
-    max-width: 1200px;
-    margin: auto;
-    padding: 12px;
-    background: #063363;
-    color: white;
-    border: 3px solid white;
-    border-radius: 3px;
-    text-align: center;
+    container-type: inline-size; width: 100%; max-width: 1200px;
+    margin: auto; padding: 2.5% 2.8%; background: #061f46;
+    color: white; text-align: center;
 }
-
-h1 {
-    font-size: clamp(16px, 4.2cqw, 42px);
-    font-weight: 900;
-    letter-spacing: 3px;
-    margin: 10px 0 18px;
-}
-
-.periodo {
-    font-size: clamp(13px, 3.2cqw, 30px);
-    margin-bottom: 20px;
-}
-
-table {
-    width: 100%;
-    border-collapse: collapse;
-    table-layout: fixed;
-}
-
-th, td {
-    border: 2px solid white;
-    padding: 10px 1px;
-    text-align: center;
-    vertical-align: middle;
-    font-size: clamp(9px, 2.8cqw, 28px);
-    font-weight: 700;
-    white-space: nowrap;
-}
-
-th:first-child,
-td:first-child {
-    width: 21%;
-}
-
-thead th {
-    background: #D6EAF8;
-    color: #C00000;
-    border-color: #063363;
-    font-size: clamp(9px, 2.5cqw, 25px);
-}
-
-thead th:first-child {
-    background: transparent;
-    border: none;
-}
-
-.alba {
-    color: #FFFFFF;
-}
-
-.zenith {
-    color: #FF0000;
-}
-
-.tramonto {
-    color: #FFFF00;
-}
-
-.luce {
-    color: #000000;
-    background: #FFFFFF;
-}
-
-.luce td {
-    border-color: #063363;
-}
-tbody tr td:first-child {
-    border-left-color: #063363;
-}
-
-tbody tr td:last-child {
-    border-right-color: #063363;
-}
-.regime {
-    font-size: clamp(14px, 3.5cqw, 34px);
-    font-weight: 900;
-    letter-spacing: 3px;
-    margin: 18px 0 10px;
-}
-
-.note {
-    font-size: clamp(10px, 1.8cqw, 18px);
-    margin: 8px 0;
-}
-
-@media (max-width: 500px) {
-    .calendario {
-        padding: 5px;
-    }
-
-    th, td {
-        padding: 7px 0;
-        border-width: 1px;
-    }
-
-    h1 {
-        letter-spacing: 1px;
-        margin-bottom: 12px;
-    }
-
-    .periodo {
-        margin-bottom: 12px;
-    }
-
-    .regime {
-        letter-spacing: 1px;
-    }
-}
+h1 { font-size: clamp(16px, 4.8cqw, 56px); font-weight: 900; letter-spacing: 1px; margin: 0 0 12px; }
+.periodo { font-size: clamp(13px, 3.2cqw, 36px); font-weight: 700; margin-bottom: 3cqw; }
+table { width: 100%; border-collapse: separate; border-spacing: 0; table-layout: fixed; position: relative; }
+th, td { border: 0; padding: 0; text-align: center; vertical-align: middle; font-size: clamp(8px, 3cqw, 35px); font-weight: 900; white-space: nowrap; }
+th:first-child, td:first-child { width: 19%; }
+thead th { height: 8.5cqw; color: #FFB000; background: transparent; font-size: clamp(8px, 2.9cqw, 33px); line-height: 1.15; padding-bottom: 1.2cqw; }
+tbody td { height: 5.4cqw; }
+.alba { color: #FFFFFF; }
+.zenith { color: #FF0000; }
+.tramonto { color: #FFFF00; }
+.luce { color: #63F3FF; background: transparent; }
+/* Un unico tracciato, senza sovrapposizioni o punti di giunzione. */
+.linea-solare { position: absolute; inset: 0; width: 100%; height: 100%; pointer-events: none; overflow: visible; }
+.regime { font-size: clamp(14px, 4.2cqw, 48px); font-weight: 900; letter-spacing: 1px; margin: 2.3cqw 0 0.6cqw; }
+.note { font-size: clamp(10px, 2.1cqw, 24px); margin: 0 0 1.5cqw; }
+@media (max-width: 500px) { .calendario { padding: 8px 5px; } h1 { margin-bottom: 6px; } tbody td { height: max(20px, 5.4cqw); } thead th { height: max(28px, 8.5cqw); } }
 </style>
 </head>
 
@@ -154,6 +46,7 @@ tbody tr td:last-child {
         Caricamento dati...
     </div>
 
+    <div style="position:relative">
     <table>
         <thead>
             <tr id="giorni">
@@ -179,6 +72,10 @@ tbody tr td:last-child {
             </tr>
         </tbody>
     </table>
+    <svg class="linea-solare" aria-hidden="true" xmlns="http://www.w3.org/2000/svg">
+        <path id="tracciato-solare" fill="none" stroke="white" stroke-linecap="round" stroke-linejoin="round"/>
+    </svg>
+    </div>
 
     <div class="regime" id="regime"></div>
 
@@ -255,5 +152,26 @@ caricaCalendario();
 setInterval(caricaCalendario, 300000);
 </script>
 
+<script>
+(() => {
+    const table = document.querySelector('.calendario table');
+    const path = document.getElementById('tracciato-solare');
+    function disegna() {
+        const t = table.getBoundingClientRect();
+        const cell = table.querySelector('tbody td').getBoundingClientRect();
+        const body = table.tBodies[0].getBoundingClientRect();
+        const w = Math.max(2, t.width * 0.006);
+        const x = cell.right - t.left;
+        const y = body.top - t.top;
+        const bottom = body.bottom - t.top;
+        const r = Math.min(w * 1.1, (bottom-y)/4);
+        path.setAttribute('stroke-width', w);
+        path.setAttribute('d', `M ${w/2} ${bottom} H ${x-r} Q ${x} ${bottom} ${x} ${bottom-r} V ${y+r} Q ${x} ${y} ${x+r} ${y} H ${t.width-w/2}`);
+    }
+    new ResizeObserver(disegna).observe(table);
+    new MutationObserver(disegna).observe(table, {childList:true, subtree:true});
+    disegna();
+})();
+</script>
 </body>
 </html>
