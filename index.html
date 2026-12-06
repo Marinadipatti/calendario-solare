@@ -49,6 +49,10 @@ tbody td { height: 3.65cqw; }
  thead th { height: max(28px, 5.5cqw); }
  tbody td { height: max(20px, 3.65cqw); }
 }
+/* Fascia coordinata con le previsioni maree */
+.intestazione-solare { background: #006c98; color: #fff; border-radius: 8px; padding: 0.8cqw 0.5cqw; margin-bottom: 0.9cqw; }
+.intestazione-solare h1 { font-size: clamp(12px, 2.5cqw, 30px); letter-spacing: clamp(1px, 0.75cqw, 9px); font-weight: 700; }
+.intestazione-solare .periodo { font-weight: 400; margin-bottom: 0; }
 </style>
 </head>
 
@@ -56,11 +60,14 @@ tbody td { height: 3.65cqw; }
 
 <div class="calendario">
 
+    <header class="intestazione-solare">
     <h1>CALENDARIO SOLARE</h1>
 
     <div class="periodo" id="periodo">
         Caricamento dati...
     </div>
+
+    </header>
 
     <div style="position:relative">
     <table>
