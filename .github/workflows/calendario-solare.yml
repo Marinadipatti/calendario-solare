@@ -8,10 +8,20 @@ on:
 
 permissions:
   contents: write
+  pages: write
+  id-token: write
+
+concurrency:
+  group: calendario-solare
+  cancel-in-progress: false
 
 jobs:
   calcolo-solare:
     runs-on: ubuntu-latest
+
+    environment:
+      name: github-pages
+      url: ${{ steps.deployment.outputs.page_url }}
 
     steps:
       - name: Scarica repository
@@ -39,3 +49,20 @@ jobs:
             git commit -m "Aggiornamento automatico calendario solare"
             git push
           fi
+
+      - name: Configura GitHub Pages
+        uses: actions/configure-pages@v5
+
+      - name: Prepara calendario
+        run: |
+          mkdir -p sito
+          cp index.html calendario-solare.json sito/
+
+      - name: Carica calendario
+        uses: actions/upload-pages-artifact@v3
+        with:
+          path: sito
+
+      - name: Pubblica calendario
+        id: deployment
+        uses: actions/deploy-pages@v4
