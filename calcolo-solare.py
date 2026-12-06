@@ -1,5 +1,5 @@
 
-from datetime import date, timedelta
+from datetime import datetime, timedelta
 from zoneinfo import ZoneInfo
 from astral import LocationInfo
 from astral.sun import sun
@@ -15,17 +15,24 @@ localita = LocationInfo(
 
 fuso = ZoneInfo("Europe/Rome")
 
-# Settimana di verifica
-inizio = date(2027, 10, 30)
+# Individuazione automatica della settimana
+oggi = datetime.now(fuso).date()
+inizio = oggi - timedelta(days=(oggi.weekday() + 1) % 7)
+fine = inizio + timedelta(days=6)
+
+giorni = [
+    "Domenica", "Lunedi", "Martedi",
+    "Mercoledi", "Giovedi", "Venerdi", "Sabato"
+]
 
 def orario(valore):
     return (valore + timedelta(seconds=30)).strftime("%H:%M")
 
 print("CALENDARIO SOLARE - MARINA DI PATTI")
-print("Dal 30/10/2027 al 05/11/2027")
+print(f"Dal {inizio:%d/%m/%Y} al {fine:%d/%m/%Y}")
 print()
-print("Data        Alba   Zenith  Tramonto  Ore di luce")
-print("-" * 52)
+print("Giorno      Data        Alba   Zenith  Tramonto  Ore di luce  Regime")
+print("-" * 85)
 
 for i in range(7):
     giorno = inizio + timedelta(days=i)
@@ -43,13 +50,18 @@ for i in range(7):
     minuti = round((tramonto - alba).total_seconds() / 60)
     durata = f"{minuti // 60:02d}:{minuti % 60:02d}"
 
+    regime = "ORA LEGALE" if zenith.dst() else "ORA SOLARE"
+
     print(
+        f"{giorni[i]:12}"
         f"{giorno:%d/%m/%Y}  "
         f"{orario(alba)}  "
         f"{orario(zenith)}   "
         f"{orario(tramonto)}     "
-        f"{durata}"
+        f"{durata}        "
+        f"{regime}"
     )
 
 print()
 print("Calcoli astronomici: Astral")
+print("marinadipatti.it")
