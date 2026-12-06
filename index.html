@@ -33,6 +33,22 @@ tbody td { height: 5.4cqw; }
 .regime { font-size: clamp(14px, 4.2cqw, 48px); font-weight: 900; letter-spacing: 1px; margin: 2.3cqw 0 0.6cqw; }
 .note { font-size: clamp(10px, 2.1cqw, 24px); margin: 0 0 1.5cqw; }
 @media (max-width: 500px) { .calendario { padding: 8px 5px; } h1 { margin-bottom: 6px; } tbody td { height: max(20px, 5.4cqw); } thead th { height: max(28px, 8.5cqw); } }
+
+/* Versione compatta per Flazio: circa 350 px a 1000 px di larghezza. */
+.calendario { padding: 1.1% 2.8%; }
+h1 { font-size: clamp(16px, 3.8cqw, 44px); line-height: 1.05; margin: 0 0 0.6cqw; }
+.periodo { font-size: clamp(13px, 2.5cqw, 30px); line-height: 1.1; margin-bottom: 0.9cqw; }
+th, td { font-size: clamp(8px, 2.55cqw, 30px); line-height: 1.1; }
+thead th { height: 5.5cqw; font-size: clamp(8px, 2.35cqw, 28px); padding-bottom: 0.5cqw; }
+tbody td { height: 3.65cqw; }
+.regime { font-size: clamp(14px, 3.1cqw, 36px); line-height: 1.05; margin: 1.1cqw 0 0.3cqw; }
+.note { font-size: clamp(10px, 1.6cqw, 19px); line-height: 1.1; margin: 0; }
+@media (max-width: 500px) {
+ .calendario { padding: 8px 5px; }
+ h1 { margin-bottom: 4px; }
+ thead th { height: max(28px, 5.5cqw); }
+ tbody td { height: max(20px, 3.65cqw); }
+}
 </style>
 </head>
 
@@ -160,7 +176,7 @@ setInterval(caricaCalendario, 300000);
         const t = table.getBoundingClientRect();
         const cell = table.querySelector('tbody td').getBoundingClientRect();
         const body = table.tBodies[0].getBoundingClientRect();
-        const w = Math.max(2, t.width * 0.006);
+        const w = Math.max(2, t.width * 0.0045);
         const x = cell.right - t.left;
         const y = body.top - t.top;
         const bottom = body.bottom - t.top;
