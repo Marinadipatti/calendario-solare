@@ -1,0 +1,253 @@
+
+<!DOCTYPE html>
+<html lang="it">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<title>Calendario solare - Marina di Patti</title>
+
+<link href="https://fonts.googleapis.com/css2?family=Overlock:wght@400;700;900&display=swap" rel="stylesheet">
+
+<style>
+* {
+    box-sizing: border-box;
+}
+
+body {
+    margin: 0;
+    padding: 0;
+    font-family: 'Overlock', sans-serif;
+    background: transparent;
+}
+
+.calendario {
+    container-type: inline-size;
+    width: 100%;
+    max-width: 1200px;
+    margin: auto;
+    padding: 12px;
+    background: #063363;
+    color: white;
+    border: 3px solid white;
+    border-radius: 3px;
+    text-align: center;
+}
+
+h1 {
+    font-size: clamp(16px, 4.2cqw, 42px);
+    font-weight: 900;
+    letter-spacing: 3px;
+    margin: 10px 0 18px;
+}
+
+.periodo {
+    font-size: clamp(13px, 3.2cqw, 30px);
+    margin-bottom: 20px;
+}
+
+table {
+    width: 100%;
+    border-collapse: collapse;
+    table-layout: fixed;
+}
+
+th, td {
+    border: 2px solid white;
+    padding: 10px 1px;
+    text-align: center;
+    vertical-align: middle;
+    font-size: clamp(9px, 2.8cqw, 28px);
+    font-weight: 700;
+    white-space: nowrap;
+}
+
+th:first-child,
+td:first-child {
+    width: 21%;
+}
+
+thead th {
+    background: #D6EAF8;
+    color: #C00000;
+    border-color: #063363;
+    font-size: clamp(9px, 2.5cqw, 25px);
+}
+
+thead th:first-child {
+    background: transparent;
+    border: none;
+}
+
+.alba {
+    color: #FFFFFF;
+}
+
+.zenith {
+    color: #FF0000;
+}
+
+.tramonto {
+    color: #FFFF00;
+}
+
+.luce {
+    color: #000000;
+    background: #FFFFFF;
+}
+
+.luce td {
+    border-color: #063363;
+}
+
+.regime {
+    font-size: clamp(14px, 3.5cqw, 34px);
+    font-weight: 900;
+    letter-spacing: 3px;
+    margin: 18px 0 10px;
+}
+
+.note {
+    font-size: clamp(10px, 1.8cqw, 18px);
+    margin: 8px 0;
+}
+
+@media (max-width: 500px) {
+    .calendario {
+        padding: 5px;
+    }
+
+    th, td {
+        padding: 7px 0;
+        border-width: 1px;
+    }
+
+    h1 {
+        letter-spacing: 1px;
+        margin-bottom: 12px;
+    }
+
+    .periodo {
+        margin-bottom: 12px;
+    }
+
+    .regime {
+        letter-spacing: 1px;
+    }
+}
+</style>
+</head>
+
+<body>
+
+<div class="calendario">
+
+    <h1>CALENDARIO SOLARE</h1>
+
+    <div class="periodo" id="periodo">
+        Caricamento dati...
+    </div>
+
+    <table>
+        <thead>
+            <tr id="giorni">
+                <th></th>
+            </tr>
+        </thead>
+
+        <tbody>
+            <tr class="alba" id="alba">
+                <td>ALBA</td>
+            </tr>
+
+            <tr class="zenith" id="zenith">
+                <td>ZENITH</td>
+            </tr>
+
+            <tr class="tramonto" id="tramonto">
+                <td>TRAMONTO</td>
+            </tr>
+
+            <tr class="luce" id="luce">
+                <td>ORE DI LUCE</td>
+            </tr>
+        </tbody>
+    </table>
+
+    <div class="regime" id="regime"></div>
+
+    <div class="note">
+        Calcoli astronomici elaborati mediante Astral
+    </div>
+
+</div>
+
+<script>
+async function caricaCalendario() {
+    try {
+        const risposta = await fetch(
+            'calendario-solare.json?t=' + Date.now()
+        );
+
+        if (!risposta.ok) {
+            throw new Error('Dati non disponibili');
+        }
+
+        const dati = await risposta.json();
+
+        if (!Array.isArray(dati.giorni) ||
+            dati.giorni.length !== 7) {
+            throw new Error('Calendario incompleto');
+        }
+
+        document.getElementById('periodo').textContent =
+            dati.periodo;
+
+        document.getElementById('regime').textContent =
+            dati.regime;
+
+        const intestazione = document.getElementById('giorni');
+
+        intestazione.innerHTML = '<th></th>';
+
+        const eventi = {
+            alba: 'ALBA',
+            zenith: 'ZENITH',
+            tramonto: 'TRAMONTO',
+            luce: 'ORE DI LUCE'
+        };
+
+        for (const [id, nome] of Object.entries(eventi)) {
+            document.getElementById(id).innerHTML =
+                '<td>' + nome + '</td>';
+        }
+
+        dati.giorni.forEach(giorno => {
+            const th = document.createElement('th');
+
+            th.append(document.createTextNode(giorno.nome));
+            th.append(document.createElement('br'));
+            th.append(document.createTextNode(giorno.data));
+
+            intestazione.appendChild(th);
+
+            for (const id of Object.keys(eventi)) {
+                const td = document.createElement('td');
+                td.textContent = giorno[id];
+                document.getElementById(id).appendChild(td);
+            }
+        });
+
+    } catch (errore) {
+        document.getElementById('periodo').textContent =
+            'Dati temporaneamente non disponibili';
+    }
+}
+
+caricaCalendario();
+
+setInterval(caricaCalendario, 300000);
+</script>
+
+</body>
+</html>
