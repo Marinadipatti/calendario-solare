@@ -16,13 +16,13 @@ localita = LocationInfo(
 fuso = ZoneInfo("Europe/Rome")
 
 # Settimana di verifica
-inizio = date(2027, 3, 27)
+inizio = date(2027, 10, 30)
 
 def orario(valore):
     return (valore + timedelta(seconds=30)).strftime("%H:%M")
 
 print("CALENDARIO SOLARE - MARINA DI PATTI")
-print("Dal 27/03/2027 al 02/04/2027")
+print("Dal 30/10/2027 al 05/11/2027")
 print()
 print("Data        Alba   Zenith  Tramonto  Ore di luce")
 print("-" * 52)
