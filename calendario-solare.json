@@ -1,0 +1,69 @@
+{
+    "periodo": "Dal 6 al 12 dicembre 2026",
+    "regime": "ORA SOLARE",
+    "giorni": [
+        {
+            "nome": "DOM",
+            "data": "06 Dic",
+            "alba": "07:02",
+            "zenith": "11:51",
+            "tramonto": "16:40",
+            "luce": "09:37",
+            "regime": "ORA SOLARE"
+        },
+        {
+            "nome": "LUN",
+            "data": "07 Dic",
+            "alba": "07:03",
+            "zenith": "11:51",
+            "tramonto": "16:40",
+            "luce": "09:36",
+            "regime": "ORA SOLARE"
+        },
+        {
+            "nome": "MAR",
+            "data": "08 Dic",
+            "alba": "07:04",
+            "zenith": "11:52",
+            "tramonto": "16:40",
+            "luce": "09:36",
+            "regime": "ORA SOLARE"
+        },
+        {
+            "nome": "MER",
+            "data": "09 Dic",
+            "alba": "07:05",
+            "zenith": "11:52",
+            "tramonto": "16:40",
+            "luce": "09:35",
+            "regime": "ORA SOLARE"
+        },
+        {
+            "nome": "GIO",
+            "data": "10 Dic",
+            "alba": "07:06",
+            "zenith": "11:53",
+            "tramonto": "16:40",
+            "luce": "09:34",
+            "regime": "ORA SOLARE"
+        },
+        {
+            "nome": "VEN",
+            "data": "11 Dic",
+            "alba": "07:07",
+            "zenith": "11:53",
+            "tramonto": "16:40",
+            "luce": "09:33",
+            "regime": "ORA SOLARE"
+        },
+        {
+            "nome": "SAB",
+            "data": "12 Dic",
+            "alba": "07:07",
+            "zenith": "11:54",
+            "tramonto": "16:40",
+            "luce": "09:33",
+            "regime": "ORA SOLARE"
+        }
+    ]
+}
