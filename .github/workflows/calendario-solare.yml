@@ -1,0 +1,27 @@
+
+name: Calendario solare
+
+on:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  calcolo-solare:
+    runs-on: ubuntu-latest
+
+    steps:
+      - name: Scarica repository
+        uses: actions/checkout@v4
+
+      - name: Configura Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+
+      - name: Installa Astral
+        run: pip install astral==3.2
+
+      - name: Calcola calendario solare
+        run: python calcolo-solare.py
