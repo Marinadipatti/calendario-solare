@@ -53,6 +53,10 @@ tbody td { height: 3.65cqw; }
 .intestazione-solare { background: #006c98; color: #fff; border-radius: 8px; padding: 0.8cqw 0.5cqw; margin-bottom: 0.9cqw; }
 .intestazione-solare h1 { font-size: clamp(12px, 2.5cqw, 30px); letter-spacing: clamp(1px, 0.75cqw, 9px); font-weight: 700; }
 .intestazione-solare .periodo { font-weight: 400; margin-bottom: 0; }
+/* Sfondo limitato alla tabella e al piede. */
+.calendario { background: transparent; }
+.corpo-solare { background: #104B80; margin-inline: -2.966%; padding: 0.4cqw 2.8% 1.1cqw; }
+@media (max-width: 500px) { .corpo-solare { margin-inline: -5px; padding: 2px 5px 8px; } }
 </style>
 </head>
 
@@ -69,6 +73,7 @@ tbody td { height: 3.65cqw; }
 
     </header>
 
+    <div class="corpo-solare">
     <div style="position:relative">
     <table>
         <thead>
@@ -106,6 +111,7 @@ tbody td { height: 3.65cqw; }
         Calcoli astronomici elaborati mediante Astral
     </div>
 
+</div>
 </div>
 
 <script>
