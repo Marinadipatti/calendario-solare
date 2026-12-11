@@ -113,6 +113,7 @@ tbody td { height: 3.65cqw; }
     <div class="note">
         Calcoli astronomici elaborati mediante Astral
     </div>
+    <div id="copyright-solare" class="note" style="font-weight:700;color:#c5e3f3;margin-top:0.5cqw;"></div>
 
 </div>
 </div>
@@ -203,6 +204,16 @@ setInterval(caricaCalendario, 300000);
     new ResizeObserver(disegna).observe(table);
     new MutationObserver(disegna).observe(table, {childList:true, subtree:true});
     disegna();
+})();
+</script>
+<script>
+(() => {
+    const aggiorna = () => {
+        const anno = new Intl.DateTimeFormat('it-IT', {year:'numeric', timeZone:'Europe/Rome'}).format(new Date());
+        document.getElementById('copyright-solare').textContent = '© ' + anno + ' marinadipatti.it';
+    };
+    aggiorna();
+    setInterval(aggiorna, 1000);
 })();
 </script>
 </body>
