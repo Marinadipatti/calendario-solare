@@ -4,7 +4,8 @@ name: Calendario solare
 on:
   workflow_dispatch:
   schedule:
-    - cron: '15 0 * * 0'
+    - cron: '0 0 * * 0'
+      timezone: Europe/Rome
 
 permissions:
   contents: write
